@@ -44,8 +44,7 @@
 
     // The shared behaviour layer: zsh with the team prompt, commitizen, pnpm,
     // the gh credential helper, persistent shell history, dependency
-    // installation, the on-attach toolchain banner, and the RTK binary the
-    // committed ~/.claude/settings.json hook looks for.
+    // installation and the on-attach toolchain banner.
     //
     // It declares Node LTS and the GitHub CLI as its own dependencies, so neither
     // is listed here and their digests move with a devbase release instead of a
@@ -55,7 +54,7 @@
     // re-declare node:2 to change its version: one Feature id with two option
     // sets counts as two Features under the spec's equality rule, so Node would
     // install twice into the same nvm path.
-    "ghcr.io/centralnicgroup-opensource/rtldev-middleware-devcontainer-features/devbase:2": {}
+    "ghcr.io/centralnicgroup-opensource/rtldev-middleware-devcontainer-features/devbase:3": {}
   },
 
   "customizations": {
@@ -97,7 +96,7 @@
   // exactly so the host's file stays untouched, so readonly costs nothing here.
   // /WSL_USER/.zsh_history is the single file devbase's history persistence
   // reads; .claude carries the Claude Code session
-  // state including the RTK hook. Kept here because a Feature cannot mount.
+  // state. Kept here because a Feature cannot mount.
   //
   // The history entry binds that one file and never the host home. Mounting
   // ${localEnv:HOME} at /WSL_USER to reach a single file inside it handed the
